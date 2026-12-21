@@ -1,4 +1,5 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,,,,
-T02,Missing or empty input,,,,
-T03,Constraint violation,,,,
+T01,Normal input,"All 24 records in work/practice-data-working.csv and sample RUN-0001 pass validation with 0 errors","24/24 records and RUN-0001 returned [PASS] VALID",PASS,work/validate.ps1 output on work/practice-data-working.csv
+T02,Missing or empty input,"Blank status field on RUN-0002 is flagged as MISSING_VALUE without silent replacement","Returned [FAIL] -> MISSING_VALUE in 'status'",PASS,work/validate.ps1 unit test T02 output
+T03,Constraint violation,"Negative duration_seconds (-10) on RUN-0003 is rejected as CONSTRAINT_VIOLATION","Returned [FAIL] -> CONSTRAINT_VIOLATION: duration_seconds (-10) cannot be negative",PASS,work/validate.ps1 unit test T03 output
+
