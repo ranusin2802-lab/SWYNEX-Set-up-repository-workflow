@@ -1,4 +1,4 @@
-# Delivery Pipeline Practice Project
+# SWYNEX-Set-up-repository-workflow
 
 ## 1. Workflow Diagram
 ```mermaid
