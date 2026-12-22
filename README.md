@@ -1,31 +1,27 @@
-# SWYNEX-Set-up-repository-workflow
+# SWYNEX Delivery Pipeline CI Workflow
 
 ## 1. Workflow Diagram
 ```mermaid
 flowchart LR
-    Raw[Raw Practice Inputs] --> Copy[Isolated Working Copy]
-    Copy --> Feature[Feature Branch Validation]
-    Feature --> Check{Three Test Cases}
-    Check -- Fails --> Feature
-    Check -- Passes --> Dev[Integration Branch]
-    Dev --> Main[Protected Main Branch]
+    Raw[Raw Inputs: input/] --> Copy[Working Copy: work/]
+    Copy --> Branch[Feature Branch]
+    Branch --> CI{GitHub Actions CI}
+    CI -- Lint / Tests Fail --> Branch
+    CI -- Lint & Tests Pass --> PR[Pull Request]
+    PR --> Main[Protected Main Branch]
 ```
 
 ## 2. Tools & Setup Steps
-* **Tools Used:** Git, GitHub, PowerShell, and VS Code.
-* **How to Reproduce:**
-  1. Clone the repository to your local machine and open the folder in VS Code.
-  2. Run the PowerShell validation script inside the `work` folder to check the records and test cases.
-  3. Open `validation-template.csv` to inspect expected versus observed results.
+- **Tools Used:** Git, GitHub, GitHub Actions, Python (`flake8`, `pytest`), PowerShell, and VS Code.
+- **How to Reproduce:**
+  1. Clone the repository and open it in VS Code.
+  2. Run `flake8 work/ --max-line-length=100` to execute the lint gate.
+  3. Run `pytest work/ -v` to execute the automated test suite.
+  4. Review `validation-template.csv` for expected vs. observed results.
 
-## 3. Assumptions & Data Handling Decisions
-* **Synthetic Data Only:** All files contain fictional practice data with no credentials or real personal information.
-* **Untouched Source Files:** Original practice and mock input files stay read-only inside `input/`; all processing happens on separate copies in `work/`.
-* **Text Preservation & Units:** Identifiers (`run_id`) remain formatted as text (`RUN-XXXX`), and durations (`duration_seconds`) are validated as non-negative numbers in seconds.
-* **No Silent Replacement:** Blank cells are explicitly flagged as missing rather than quietly filled with default values.
-* **Protected Release Path:** Changes are built on a feature branch, combined on `develop`, and merged into `main` via pull request.
+## 3. Data Handling & Guardrails
+- **Synthetic Inputs Only:** Contains only fictional practice records with zero credentials or personal data.
+- **Read-Only Originals:** `input/practice-data.csv` (24 records, 5 fields) and `input/data-dictionary.csv` stay untouched; processing runs on `work/practice-data-working.csv`.
+- **Units & Missing Values:** `duration_seconds` is enforced as non-negative seconds (`>= 0`), and blank fields are explicitly flagged (`MISSING_VALUE`) without silent replacement.
 
-## 4. Limitations
-* **Local Execution:** Validation runs manually in a local PowerShell terminal rather than an automated cloud CI pipeline.
-* **Basic Schema Rules:** Checks verify required fields, identifier prefixes, and numeric durations, without cross-file lookups.
 
