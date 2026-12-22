@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (RUN-0001),0 validation errors; pass check,0 validation errors returned,PASS,pytest work/test_validate.py::test_t01_normal_input PASSED
+T02,Missing or empty input (RUN-0002 status blank),Flag status: MISSING_VALUE without silent replacement,Flagged status: MISSING_VALUE,PASS,pytest work/test_validate.py::test_t02_missing_input PASSED
+T03,Constraint violation (RUN-0003 duration_seconds -10),Flag duration_seconds: CONSTRAINT_VIOLATION (< 0),Flagged duration_seconds: CONSTRAINT_VIOLATION (< 0),PASS,pytest work/test_validate.py::test_t03_constraint_violation PASSED
+
